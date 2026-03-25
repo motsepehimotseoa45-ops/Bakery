@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Crust Bakery | About</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background-color: #fef8f0;
+        }
+
+        /* Unified header + navigation bar - logo inline with nav, logo on left */
+        .top-bar {
+            background-color: #d9a13b;
+            padding: 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Logo area: image + text grouped on the left */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: #fff3e0;
+            padding: 4px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .brand-text {
+            line-height: 1.2;
+        }
+
+        .brand-text h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+            margin: 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: #fff6e8;
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Navigation links - positioned on the right, inline with logo */
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #fff;
+            padding: 0.5rem 0;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #fff3c9;
+            color: #fff3c9;
+            transform: translateY(-1px);
+        }
+
+        /* Active page indicator */
+        .nav-links a.active {
+            border-bottom-color: #fff3c9;
+            color: #fff3e0;
+        }
+
+        /* Main content area */
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Section styling */
+        section {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 2rem 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #b55b1a;
+            border-left: 6px solid #d9a13b;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #3e3a35;
+            font-size: 1rem;
+        }
+
+        /* Team grid styling - reusing product-grid styles */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .team-card {
+            background: #fffef7;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+            padding-bottom: 1.2rem;
+            border: 1px solid #f5e5d3;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+        .team-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #f9efdf;
+            display: block;
+        }
+
+        .team-card h3 {
+            font-size: 1.35rem;
+            color: #b55b1a;
+            margin: 1rem 0 0.3rem;
+            padding: 0 0.8rem;
+        }
+
+        .team-card p {
+            font-size: 0.9rem;
+            color: #6b5a48;
+            padding: 0 1rem;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        /* Quote or highlight section */
+        .mission-box {
+            background: linear-gradient(135deg, #fff6ea 0%, #fef0e0 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 1rem 0 0.5rem;
+            border-left: 4px solid #d9a13b;
+            text-align: center;
+        }
+
+        .mission-box p {
+            margin-bottom: 0;
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #d9a13b;
+            color: #e2cfb3;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 780px) {
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+            .logo-area {
+                justify-content: space-between;
+                width: 100%;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1.2rem;
+                border-top: 1px solid rgba(255,255,240,0.3);
+                padding-top: 0.8rem;
+            }
+            .brand-text h1 {
+                font-size: 1.3rem;
+            }
+            .logo {
+                width: 50px;
+                height: 50px;
+            }
+            main {
+                padding: 0 1rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 0.9rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+            .team-card img {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Unified top bar: logo on left with brand text, navigation on right (inline) -->
+    <div class="top-bar">
+        <div class="logo-area">
+            <img src="logo.webp" class="logo" alt="Golden Crust Bakery logo" onerror="this.src='https://placehold.co/60x60?text=GCB'; this.onerror=null;">
+            <div class="brand-text">
+                <h1>Golden Crust Bakery</h1>
+                <p>Baking Happiness Daily</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="products.html">Products</a>
+            <a href="business-model.html">Business Model</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- About Us Section with Mission & Vision -->
+        <section>
+            <h2>About Us</h2>
+            <p>Golden Crust Bakery was founded in 2020 with a passion for baking delicious treats for every occasion.</p>
+            <div class="mission-box">
+                <p> <strong>Our Mission:</strong> To spread happiness through freshly baked products made with high-quality ingredients.</p>
+                <p> <strong>Our Vision:</strong> To become the most loved bakery in the city, known for creativity, quality, and friendly service.</p>
+            </div>
+            <p style="margin-top: 1rem;">Since our doors opened, we've been committed to using traditional recipes with a modern twist, ensuring every bite brings warmth and joy to our community.</p>
+        </section>
+
+        <!-- Our Team Section -->
+        <section>
+            <h2>Our Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="head.jfif" alt="Head Baker - Ms Mots'epeli onerror="this.src='https://placehold.co/400x220?text=Head+Baker'; this.onerror=null;">
+                    <h3>Ms Mots'epeli </h3>
+                    <p>Head Baker</p>
+                    <p style="font-size: 0.8rem; font-style: normal;">20+ years of artisan baking experience</p>
+                </div>
+                <div class="team-card">
+                    <img src="pastry.jfif" alt="Pastry Chef - Ms Mants'o" onerror="this.src='https://placehold.co/400x220?text=Pastry+Chef'; this.onerror=null;">
+                    <h3>Ms Mants'o</h3>
+                    <p>Pastry Chef</p>
+                    <p style="font-size: 0.8rem; font-style: normal;">Specialist in French pastries & desserts</p>
+                </div>
+            </div>
+            <p style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: #8b7355;"> Our dedicated team works daily to bring you the finest baked goods, crafted with love and precision </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Golden Crust Bakery | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

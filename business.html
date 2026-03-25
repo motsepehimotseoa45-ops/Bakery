@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Crust Bakery | Business Model</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background-color: #fef8f0;
+        }
+
+        /* Header & Navigation Combined Bar - same as contact page */
+        .top-bar {
+            background-color: #d9a13b;
+            padding: 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Logo area: image + text grouped */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: #fff3e0;
+            padding: 4px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .brand-text {
+            line-height: 1.2;
+        }
+
+        .brand-text h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+            margin: 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: #fff6e8;
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Navigation inline with logo */
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #fff;
+            padding: 0.5rem 0;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #fff3c9;
+            color: #fff3c9;
+            transform: translateY(-1px);
+        }
+
+        /* Active page indicator */
+        .nav-links a.active {
+            border-bottom-color: #fff3c9;
+            color: #fff3e0;
+        }
+
+        /* Main content area */
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Section styling */
+        section {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 2rem 2.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #b55b1a;
+            border-left: 6px solid #d9a13b;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: #b55b1a;
+            margin-top: 1.8rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #3e3a35;
+        }
+
+        /* List styling for business model */
+        ul {
+            margin: 0.5rem 0 1rem 1.8rem;
+            list-style-type: none;
+        }
+
+        ul li {
+            margin-bottom: 0.6rem;
+            position: relative;
+            padding-left: 1.6rem;
+            color: #3e3a35;
+        }
+
+        ul li::before {
+            content: "🥐";
+            position: absolute;
+            left: 0;
+            color: #d9a13b;
+            font-size: 1rem;
+        }
+
+        /* Alternate bullet for different sections */
+        section ul:first-of-type li::before {
+            content: "💰";
+        }
+
+        section ul:nth-of-type(2) li::before {
+            content: "🤝";
+        }
+
+        section ul:nth-of-type(3) li::before {
+            content: "👨‍🍳";
+        }
+
+        /* Add spacing between sections of lists */
+        .business-section {
+            margin-top: 0.5rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #f5e5d3, #d9a13b, #f5e5d3);
+        }
+
+        /* Highlight stats / key info */
+        .highlight-box {
+            background: linear-gradient(135deg, #fff6ea 0%, #fef0e0 100%);
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0 1rem;
+            border-left: 4px solid #d9a13b;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c241a;
+            color: #e2cfb3;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive: stack navigation below logo on small screens */
+        @media (max-width: 780px) {
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+            .logo-area {
+                justify-content: space-between;
+                width: 100%;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1.2rem;
+                border-top: 1px solid rgba(255,255,240,0.3);
+                padding-top: 0.8rem;
+            }
+            .brand-text h1 {
+                font-size: 1.3rem;
+            }
+            .logo {
+                width: 50px;
+                height: 50px;
+            }
+            main {
+                padding: 0 1rem;
+            }
+            h2 {
+                font-size: 1.7rem;
+            }
+            h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 0.9rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+            ul li {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Unified top bar: logo + brand text inline with navigation (exactly as contact page) -->
+    <div class="top-bar">
+        <div class="logo-area">
+            <img src="logo.webp" class="logo" alt="Golden Crust Bakery logo" onerror="this.src='https://placehold.co/60x60?text=GCB'; this.onerror=null;">
+            <div class="brand-text">
+                <h1>Golden Crust Bakery</h1>
+                <p>Baking Happiness Daily</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="products.html">Products</a>
+            <a href="business-model.html" class="active">Business Model</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <main>
+        <section>
+            <h2>Our Business Model</h2>
+            <p>Golden Crust Bakery operates on a customer-focused model, combining both in-store and online services. We prioritize quality, freshness, and convenience.</p>
+
+            <div class="highlight-box">
+                <p> <strong>Our Promise:</strong> Freshly baked goods daily, made with love and premium ingredients. We believe in creating moments of joy through every bite.</p>
+            </div>
+
+            <h3> Revenue Streams:</h3>
+            <ul>
+                <li>In-store sales of cakes, bread, pastries, and cookies</li>
+                <li>Online orders and delivery (via our website and partner apps)</li>
+                <li>Catering for events and parties (weddings, birthdays, corporate events)</li>
+                <li>Subscription boxes for regular customers (weekly bread & pastry bundles)</li>
+                <li>Wholesale partnerships with local cafes and restaurants</li>
+            </ul>
+
+            <h3> Customer Engagement:</h3>
+            <ul>
+                <li>Social media promotions and product announcements (daily specials & behind-the-scenes)</li>
+                <li>Loyalty programs for regular customers (earn points, redeem free treats)</li>
+                <li>Special seasonal products and discounts (holiday-themed pastries & limited editions)</li>
+                <li>Feedback-driven product development (customer taste-testing events)</li>
+                <li>Community workshops: baking classes for kids and adults</li>
+            </ul>
+
+            <h3>Operations:</h3>
+            <ul>
+                <li>Daily baking using fresh, high-quality ingredients sourced from local farmers</li>
+                <li>Professional and trained baking team with European pastry techniques</li>
+                <li>Maintaining hygiene and safety standards (HACCP certified kitchen)</li>
+                <li>Efficient supply chain for ingredients and eco-friendly packaging</li>
+                <li>In-house delivery fleet ensuring hot & fresh arrival within 1 hour</li>
+            </ul>
+
+            <hr>
+
+            <h3> Future Growth Plans</h3>
+            <ul style="margin-bottom: 0.5rem;">
+                <li>Expand to second location in Leribe by 2027</li>
+                <li>Launch mobile app with exclusive rewards</li>
+                <li>Introduce gluten-free and vegan product line</li>
+                <li>Franchise model for regional expansion</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Golden Crust Bakery | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

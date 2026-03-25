@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Crust Bakery | Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background-color: #fef8f0;
+        }
+
+        /* Unified header + navigation bar - logo inline with nav, logo on left */
+        .top-bar {
+            background-color: #d9a13b;
+            padding: 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Logo area: image + text grouped on the left */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: #fff3e0;
+            padding: 4px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .brand-text {
+            line-height: 1.2;
+        }
+
+        .brand-text h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+            margin: 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: #fff6e8;
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Navigation links - positioned on the right, inline with logo */
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #fff;
+            padding: 0.5rem 0;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #fff3c9;
+            color: #fff3c9;
+            transform: translateY(-1px);
+        }
+
+        /* Active page indicator */
+        .nav-links a.active {
+            border-bottom-color: #fff3c9;
+            color: #fff3e0;
+        }
+
+        /* Main content area */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Section styling */
+        section {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 2rem 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #b55b1a;
+            border-left: 6px solid #d9a13b;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #3e3a35;
+            font-size: 1rem;
+        }
+
+        /* Product Grid for featured items */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .product-card {
+            background: #fffef7;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+            padding-bottom: 1.2rem;
+            border: 1px solid #f5e5d3;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #f9efdf;
+            display: block;
+        }
+
+        .product-card h3 {
+            font-size: 1.25rem;
+            color: #b55b1a;
+            margin: 0.8rem 0 0.3rem;
+            padding: 0 0.8rem;
+        }
+
+        .product-card p {
+            font-size: 1rem;
+            color: #d9a13b;
+            font-weight: bold;
+            margin-bottom: 0;
+        }
+
+        /* YouTube video section styling */
+        .video-container {
+            text-align: center;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .video-link {
+            display: inline-block;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .video-link:hover {
+            transform: scale(1.02);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            max-width: 560px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .video-thumbnail:hover {
+            box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+        }
+
+        .watch-button {
+            display: inline-block;
+            margin-top: 12px;
+            background-color: #ff0000;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background-color 0.2s ease;
+            text-decoration: none;
+        }
+
+        .watch-button:hover {
+            background-color: #cc0000;
+        }
+
+        /* Welcome message with highlight */
+        .welcome-box {
+            background: linear-gradient(135deg, #fff6ea 0%, #fef0e0 100%);
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            margin-top: 0.5rem;
+            border-left: 4px solid #d9a13b;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #d9a13b;
+            color: #e2cfb3;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 780px) {
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+            .logo-area {
+                justify-content: space-between;
+                width: 100%;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1.2rem;
+                border-top: 1px solid rgba(255,255,240,0.3);
+                padding-top: 0.8rem;
+            }
+            .brand-text h1 {
+                font-size: 1.3rem;
+            }
+            .logo {
+                width: 50px;
+                height: 50px;
+            }
+            main {
+                padding: 0 1rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 0.9rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+            .product-card img {
+                height: 160px;
+            }
+            .watch-button {
+                padding: 8px 18px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Unified top bar: logo on left with brand text, navigation on right (inline) -->
+    <div class="top-bar">
+        <div class="logo-area">
+            <img src="logo.webp" class="logo" alt="Golden Crust Bakery logo" onerror="this.src='https://placehold.co/60x60?text=GCB'; this.onerror=null;">
+            <div class="brand-text">
+                <h1>Golden Crust Bakery</h1>
+                <p>Baking Happiness Daily</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="products.html">Products</a>
+            <a href="business-model.html">Business Model</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Welcome Section -->
+        <section>
+            <h2>Welcome to Golden Crust Bakery!</h2>
+            <div class="welcome-box">
+                <p> We specialize in delicious cakes, pastries, bread, and cookies made with love. Every bite is baked fresh daily with premium ingredients to bring warmth and joy to your table. </p>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section>
+            <h2>Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="cake.jfif" alt="Chocolate Cake" onerror="this.src='https://placehold.co/400x200?text=Chocolate+Cake'; this.onerror=null;">
+                    <h3>Chocolate Cake</h3>
+                    <p>M15</p>
+                </div>
+                <div class="product-card">
+                    <img src="vanilla.jfif" alt="Vanilla Cupcake" onerror="this.src='https://placehold.co/400x200?text=Vanilla+Cupcake'; this.onerror=null;">
+                    <h3>Vanilla Cupcake</h3>
+                    <p>M3</p>
+                </div>
+                <div class="product-card">
+                    <img src="sour.jfif" alt="Sourdough Bread" onerror="this.src='https://placehold.co/400x200?text=Sourdough+Bread'; this.onerror=null;">
+                    <h3>Sourdough Bread</h3>
+                    <p>M7</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Watch Us Bake! Section with YouTube link -->
+        <section>
+            <h2>Watch Us Bake!</h2>
+            <div class="video-container">
+                <a href="https://youtu.be/HobrGHgJGbk" target="_blank" rel="noopener noreferrer" class="video-link">
+                    <img src="https://img.youtube.com/vi/HobrGHgJGbk/maxresdefault.jpg" 
+                         alt="Watch Golden Crust Bakery on YouTube"
+                         class="video-thumbnail"
+                         onerror="this.src='https://img.youtube.com/vi/HobrGHgJGbk/hqdefault.jpg'; this.onerror=null;">
+                    <br>
+                    <span class="watch-button">▶ Watch on YouTube</span>
+                </a>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: #8b7355;">See how we craft our delicious treats from scratch!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Golden Crust Bakery | All Rights Reserved</p>
+    </footer>
+</body>
+</html>
